@@ -1,0 +1,69 @@
+[package]
+name = "visor-fotos"
+version = "0.1.0"
+description = "Visor de fotos y vídeos para Windows y Linux, con el tema Boreal del explorador y Respiro"
+authors = []
+edition = "2024"
+
+[lib]
+# El sufijo `_lib` evita un conflicto de nombres entre lib y bin en Windows:
+# https://github.com/rust-lang/cargo/issues/8519
+name = "visor_fotos_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-opener = "2"
+# Recuerda tamaño, posición y si la ventana estaba maximizada.
+tauri-plugin-window-state = "2"
+# «Abrir archivo…» cuando el visor se abre sin ninguno.
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+dirs = "7"
+dunce = "1"
+# Eliminar manda a la Papelera de reciclaje (Windows) o a la papelera de freedesktop (Linux).
+trash = "5"
+url = "2"
+md5 = "0.8"
+# Miniaturas de la tira, giro sin pérdida de orientación y formatos que el
+# WebView no dibuja (TIFF, TGA…), convertidos a PNG.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tiff", "tga", "pnm", "qoi"] }
+# Fecha de la toma, cámara, exposición… para el panel de información.
+kamadak-exif = "0.6"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Portapapeles de archivos (X11 y Wayland). Es la versión de GTK que ya usa Tauri.
+gtk = "0.19"
+
+# Windows: miniaturas y formatos con códec del sistema (HEIC, RAW, vídeo) a
+# través del Shell, «Abrir con», fondo de pantalla, portapapeles y el registro
+# como aplicación predeterminada. Es la misma versión que ya usa Tauri.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_Com",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_System_Ole",
+  "Win32_System_Registry",
+  "Win32_Security",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Iconos: explorador y Respiro</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d0f12; color: #e6e8eb; font: 14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 40px 32px 56px; }
+h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+.lead { margin: 0 0 28px; color: #9ba1aa; max-width: 72ch; }
+.panel { background: #121418; border: 1px solid #262a31; border-radius: 8px; padding: 22px 24px 26px; margin-bottom: 20px; }
+h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.sub { margin: 0 0 18px; color: #9ba1aa; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; border-top: 1px solid #1c2026; padding-top: 22px; }
+.opt { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.opt .ic { align-self: center; }
+.opt h3, .combo h3 { margin: 6px 0 0; font-size: 14.5px; font-weight: 600; }
+.opt p { margin: 0; color: #c4c9d0; }
+.opt .cav { color: #9ba1aa; }
+.sizes { display: flex; align-items: flex-end; gap: 14px; align-self: center; }
+.combo { border-top: 1px solid #1c2026; padding-top: 18px; }
+.trio { display: flex; gap: 28px; margin: 14px 0 16px; }
+.bars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bar { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-radius: 8px; background: #1b1d22; border: 1px solid #262a31; }
+.bar--light { background: #e9ebef; border-color: #d5d9e0; }
+.blob { width: 26px; height: 26px; border-radius: 7px; background: #3a3f47; }
+.bar--light .blob { background: #c3c8d1; }
+.fixed { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.fixed p { margin: 0; color: #9ba1aa; max-width: 60ch; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="glow2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="0.9"/></filter>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38c8ff"/><stop offset="1" stop-color="#3df5b0"/></linearGradient>
+<symbol id="viewer" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><rect x="58" y="62" width="140" height="110" rx="14" fill="none" stroke="#e6e8eb" stroke-width="11"/><polyline points="72,152 104,116 126,140 146,120 184,156" fill="none" stroke="#e6e8eb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="158" cy="92" r="15.299999999999999" fill="#3df5b0" opacity=".75" filter="url(#glow)"/><circle cx="158" cy="92" r="9" fill="#3df5b0"/><rect x="56" y="200.0" width="144" height="8" rx="4.0" fill="#262a31"/><rect x="56" y="200.0" width="89.28" height="8" rx="4.0" fill="#3df5b0"/><circle cx="145.28" cy="204" r="12.0" fill="#3df5b0" opacity=".7" filter="url(#glow)"/><circle cx="145.28" cy="204" r="7.2" fill="#effffa"/></symbol><symbol id="e1" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><rect x="122" y="38" width="68" height="76" rx="9" fill="#121418" stroke="#e6e8eb" stroke-width="9"/><line x1="137" y1="58" x2="175" y2="58" stroke="#9ba1aa" stroke-width="6.5" stroke-linecap="round"/><line x1="137" y1="72" x2="165" y2="72" stroke="#9ba1aa" stroke-width="6.5" stroke-linecap="round"/><path d="M58 160V74a12 12 0 0 1 12-12H104a10 10 0 0 1 8 4L122 80H186a12 12 0 0 1 12 12V160a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12Z" transform="translate(0 10)" fill="#121418" stroke="#e6e8eb" stroke-width="11" stroke-linejoin="round"/><rect x="56" y="200.0" width="144" height="8" rx="4.0" fill="#262a31"/><rect x="56" y="200.0" width="57.6" height="8" rx="4.0" fill="#3df5b0"/><circle cx="113.6" cy="204" r="12.0" fill="#3df5b0" opacity=".7" filter="url(#glow)"/><circle cx="113.6" cy="204" r="7.2" fill="#effffa"/></symbol><symbol id="e2" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><path d="M58 160V74a12 12 0 0 1 12-12H104a10 10 0 0 1 8 4L122 80H186a12 12 0 0 1 12 12V160a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12Z" transform="translate(10 -12)" fill="none" stroke="#5c636d" stroke-width="9" stroke-linejoin="round"/><path d="M58 160V74a12 12 0 0 1 12-12H104a10 10 0 0 1 8 4L122 80H186a12 12 0 0 1 12 12V160a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12Z" transform="translate(-6 8)" fill="#121418" stroke="#e6e8eb" stroke-width="11" stroke-linejoin="round"/><rect x="56" y="200.0" width="144" height="8" rx="4.0" fill="#262a31"/><rect x="56" y="200.0" width="57.6" height="8" rx="4.0" fill="#3df5b0"/><circle cx="113.6" cy="204" r="12.0" fill="#3df5b0" opacity=".7" filter="url(#glow)"/><circle cx="113.6" cy="204" r="7.2" fill="#effffa"/></symbol><symbol id="e3" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><path d="M58 160V74a12 12 0 0 1 12-12H104a10 10 0 0 1 8 4L122 80H186a12 12 0 0 1 12 12V160a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12Z" transform="translate(0 0)" fill="none" stroke="#e6e8eb" stroke-width="11" stroke-linejoin="round"/><line x1="80" y1="102" x2="148" y2="102" stroke="#9ba1aa" stroke-width="7" stroke-linecap="round"/><rect x="76" y="114" width="106" height="24" rx="8" fill="#3df5b0"/><line x1="80" y1="154" x2="160" y2="154" stroke="#9ba1aa" stroke-width="7" stroke-linecap="round"/><rect x="56" y="200.0" width="144" height="8" rx="4.0" fill="#262a31"/><rect x="56" y="200.0" width="57.6" height="8" rx="4.0" fill="#3df5b0"/><circle cx="113.6" cy="204" r="12.0" fill="#3df5b0" opacity=".7" filter="url(#glow)"/><circle cx="113.6" cy="204" r="7.2" fill="#effffa"/></symbol><symbol id="r1" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><path d="M58 118C90 62 166 62 198 118C166 174 90 174 58 118Z" fill="none" stroke="#e6e8eb" stroke-width="11" stroke-linejoin="round"/><circle cx="128" cy="118" r="34" fill="#3df5b0" opacity=".75" filter="url(#glow)"/><circle cx="128" cy="118" r="21" fill="#3df5b0"/><circle cx="136" cy="110" r="5" fill="#effffa"/><rect x="56" y="200.0" width="144" height="8" rx="4.0" fill="#262a31"/><rect x="56" y="200.0" width="122.39999999999999" height="8" rx="4.0" fill="#3df5b0"/><circle cx="178.39999999999998" cy="204" r="12.0" fill="#3df5b0" opacity=".7" filter="url(#glow)"/><circle cx="178.39999999999998" cy="204" r="7.2" fill="#effffa"/></symbol><symbol id="r2" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><g transform="translate(51 33) scale(7)"><path d="M9.59 4.59A2 2 0 1 1 11 8H2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#e6e8eb"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#e6e8eb"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#3df5b0" opacity=".7" filter="url(#glow2)"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#3df5b0"/></g><rect x="56" y="200.0" width="144" height="8" rx="4.0" fill="#262a31"/><rect x="56" y="200.0" width="122.39999999999999" height="8" rx="4.0" fill="#3df5b0"/><circle cx="178.39999999999998" cy="204" r="12.0" fill="#3df5b0" opacity=".7" filter="url(#glow)"/><circle cx="178.39999999999998" cy="204" r="7.2" fill="#effffa"/></symbol><symbol id="r3" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#121418"/><rect x="11.5" y="11.5" width="233" height="233" rx="50.5" fill="none" stroke="#383d46" stroke-width="3"/><circle cx="128" cy="128" r="62" fill="none" stroke="#262a31" stroke-width="16"/><path d="M128 66A62 62 0 1 1 66 128" fill="none" stroke="url(#ring)" stroke-width="16" stroke-linecap="round"/><circle cx="66" cy="128" r="20" fill="#3df5b0" opacity=".75" filter="url(#glow)"/><circle cx="66" cy="128" r="11" fill="#3df5b0"/></symbol>
+</defs></svg>
+<main>
+  <h1>Explorador y Respiro, sobre la familia A</h1>
+  <p class="lead">El visor se queda como en la propuesta A: marco con montañas y sol, y el hilo debajo. Aquí van tres variantes del explorador con más detalle y tres ideas nuevas para Respiro. Cada una se ve de 144 a 16 px.</p>
+
+  <section class="panel">
+    <h2>Explorador</h2>
+    <p class="sub">Las tres conservan la carpeta y el hilo debajo; cambia el detalle de dentro.</p>
+    <div class="opts"><article class="opt">
+  <svg class="ic" width="144" height="144" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg>
+  <h3>E1 — Documento asomando</h3>
+  <p>Carpeta con una hoja que sale por arriba. Es el detalle que más dice «archivos».</p>
+  <div class="sizes"><svg class="ic" width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="48" height="48" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg></div>
+  <p class="cav">Se lee bien hasta 24 px; a 16 la hoja se funde con la carpeta.</p>
+</article><article class="opt">
+  <svg class="ic" width="144" height="144" viewBox="0 0 256 256" aria-hidden="true"><use href="#e2"/></svg>
+  <h3>E2 — Carpetas apiladas</h3>
+  <p>Una carpeta delante y otra detrás, más tenue. Recuerda las pestañas del explorador.</p>
+  <div class="sizes"><svg class="ic" width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><use href="#e2"/></svg><svg class="ic" width="48" height="48" viewBox="0 0 256 256" aria-hidden="true"><use href="#e2"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e2"/></svg><svg class="ic" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><use href="#e2"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#e2"/></svg></div>
+  <p class="cav">Más silueta que detalle: el mensaje es «varias carpetas».</p>
+</article><article class="opt">
+  <svg class="ic" width="144" height="144" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg>
+  <h3>E3 — Lista con fila elegida</h3>
+  <p>La carpeta enseña dentro una lista con la fila elegida en luz. Es lo más cercano a la pantalla real.</p>
+  <div class="sizes"><svg class="ic" width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="48" height="48" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg></div>
+  <p class="cav">Es el más recargado; a 16 px se queda en la carpeta con una mancha verde.</p>
+</article></div>
+  </section>
+
+  <section class="panel">
+    <h2>Respiro</h2>
+    <p class="sub">Su icono actual es solo el hilo. Estas son tres formas de darle un dibujo propio. El icono de la bandeja del sistema puede seguir siendo el hilo vivo que se llena y se pone rosa cuando toca descanso.</p>
+    <div class="opts"><article class="opt">
+  <svg class="ic" width="144" height="144" viewBox="0 0 256 256" aria-hidden="true"><use href="#r1"/></svg>
+  <h3>R1 — Ojo</h3>
+  <p>Un ojo con la pupila en luz: la regla 20-20-20, mirar lejos cada 20 minutos.</p>
+  <div class="sizes"><svg class="ic" width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><use href="#r1"/></svg><svg class="ic" width="48" height="48" viewBox="0 0 256 256" aria-hidden="true"><use href="#r1"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r1"/></svg><svg class="ic" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><use href="#r1"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#r1"/></svg></div>
+  <p class="cav">Se parece al icono de «ver» o «mostrar contraseña», y junto al visor de fotos puede confundir.</p>
+</article><article class="opt">
+  <svg class="ic" width="144" height="144" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg>
+  <h3>R2 — Aliento</h3>
+  <p>Tres líneas de aire; la de en medio es la luz. Es el nombre de la app: respirar, parar un momento.</p>
+  <div class="sizes"><svg class="ic" width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg><svg class="ic" width="48" height="48" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg><svg class="ic" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg></div>
+  <p class="cav">Su silueta no se parece a la carpeta ni al marco. Cuesta algo más ver que es de recordatorios.</p>
+</article><article class="opt">
+  <svg class="ic" width="144" height="144" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg>
+  <h3>R3 — Anillo de pausa</h3>
+  <p>Un anillo que se llena con el degradado cian a verde, como el reloj de enfoque de Respiro. No lleva hilo debajo porque el anillo ya hace de hilo.</p>
+  <div class="sizes"><svg class="ic" width="64" height="64" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg><svg class="ic" width="48" height="48" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg><svg class="ic" width="24" height="24" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg></div>
+  <p class="cav">Es el único sin hilo abajo, y se parece a cualquier temporizador.</p>
+</article></div>
+  </section>
+
+  <section class="panel">
+    <h2>Cómo quedan juntos</h2>
+    <p class="sub">Dos combinaciones para ver la familia entera: explorador, visor y Respiro.</p>
+    <div class="combo"><h3>E3 + R2</h3><div class="trio"><svg class="ic" width="96" height="96" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="96" height="96" viewBox="0 0 256 256" aria-hidden="true"><use href="#viewer"/></svg><svg class="ic" width="96" height="96" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg></div>
+<div class="bars"><div><div class="bar"><span class="blob"></span><span class="blob"></span><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#viewer"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg><span class="blob"></span><span class="blob"></span><span class="blob"></span></div></div><div><div class="bar bar--light"><span class="blob"></span><span class="blob"></span><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e3"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#viewer"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r2"/></svg><span class="blob"></span><span class="blob"></span><span class="blob"></span></div></div></div></div>
+    <div class="combo"><h3>E1 + R3</h3><div class="trio"><svg class="ic" width="96" height="96" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="96" height="96" viewBox="0 0 256 256" aria-hidden="true"><use href="#viewer"/></svg><svg class="ic" width="96" height="96" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg></div>
+<div class="bars"><div><div class="bar"><span class="blob"></span><span class="blob"></span><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#viewer"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg><span class="blob"></span><span class="blob"></span><span class="blob"></span></div></div><div><div class="bar bar--light"><span class="blob"></span><span class="blob"></span><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#e1"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#viewer"/></svg><svg class="ic" width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#r3"/></svg><span class="blob"></span><span class="blob"></span><span class="blob"></span></div></div></div></div>
+  </section>
+</main>
+</body></html>

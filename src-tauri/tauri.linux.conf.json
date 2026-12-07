@@ -1,0 +1,1 @@
+{ "app": { "windows": [ { "label": "main", "title": "Visor de fotos", "width": 1100, "height": 740, "minWidth": 480, "minHeight": 360, "decorations": false, "center": true, "visible": false, "transparent": true } ] } }
