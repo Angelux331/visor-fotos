@@ -135,8 +135,30 @@ fn decode(path: &Path, max: u32) -> Option<DynamicImage> {
 /// gdk-pixbuf con los cargadores instalados (libheif, librsvg, libopenraw…).
 #[cfg(target_os = "linux")]
 fn pixbuf(path: &Path, max: u32) -> Option<DynamicImage> {
-    use gtk::gdk_pixbuf::Pixbuf;
-    let pb = Pixbuf::from_file_at_scale(path, max as i32, max as i32, true).ok()?;
+    use gtk::gdk_pixbuf::{Pixbuf, ffi};
+    use gtk::glib::translate::from_glib_full;
+    use std::os::unix::ffi::OsStrExt;
+    // Se llama a la función de C directamente: algunos cargadores (el de libheif
+    // de Ubuntu 24.04, con un .heic roto) devuelven NULL sin rellenar el error, y
+    // `Pixbuf::from_file_at_scale` da por hecho que eso no pasa y cierra la app.
+    let c_path = std::ffi::CString::new(path.as_os_str().as_bytes()).ok()?;
+    let mut error = std::ptr::null_mut();
+    let raw = unsafe {
+        ffi::gdk_pixbuf_new_from_file_at_scale(
+            c_path.as_ptr(),
+            max as i32,
+            max as i32,
+            gtk::glib::ffi::GTRUE,
+            &mut error,
+        )
+    };
+    if !error.is_null() {
+        unsafe { gtk::glib::ffi::g_error_free(error) };
+    }
+    if raw.is_null() {
+        return None;
+    }
+    let pb: Pixbuf = unsafe { from_glib_full(raw) };
     let pb = pb.apply_embedded_orientation().unwrap_or(pb);
     let (w, h) = (pb.width() as u32, pb.height() as u32);
     let stride = pb.rowstride() as usize;
