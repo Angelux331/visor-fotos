@@ -39,6 +39,10 @@ interface Props {
   onReveal: () => void;
   /** Clic en la foto o en el fondo (no en el vídeo): muestra u oculta la tira. */
   onBackgroundClick: () => void;
+  fullscreen: boolean;
+  onToggleFullscreen: () => void;
+  /** Se guardó una copia recortada de un vídeo. */
+  onTrimmed: (path: string) => void;
   empty: ReactNode;
 }
 
@@ -57,7 +61,7 @@ const INTERACTIVE = "button, input, a, .player-video, .player-controls, .stage-m
 
 /** La foto o el vídeo, con zoom, arrastre y los botones de anterior y siguiente. */
 export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
-  const { file, version, prefs, canPrev, canNext, onPrev, onNext, onScale, onMeta, onVideoEnded, onOpenWith, onReveal, onBackgroundClick, empty } = props;
+  const { file, version, prefs, canPrev, canNext, onPrev, onNext, onScale, onMeta, onVideoEnded, onOpenWith, onReveal, onBackgroundClick, fullscreen, onToggleFullscreen, onTrimmed, empty } = props;
   const box = useRef<HTMLDivElement>(null);
   const player = useRef<VideoHandle>(null);
   /** Dónde empezó el clic: si el puntero se movió (arrastre), no cuenta como clic. */
@@ -72,6 +76,8 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [turns, setTurns] = useState(0);
   const [dragging, setDragging] = useState(false);
+  /** La barra del vídeo está a la vista: las flechas aparecen y se van con ella. */
+  const [chrome, setChrome] = useState(true);
   const wheelNav = useRef(0);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number; id: number } | null>(null);
 
@@ -142,6 +148,8 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
     // onMeta es estable (useCallback en App).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file?.path, file?.kind, file?.display, version]);
+
+  useEffect(() => setChrome(true), [file?.path]);
 
   // Vídeo: arranca en el modo de ajuste y avisa de su tamaño y duración.
   useEffect(() => {
@@ -281,7 +289,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
   return (
     <div
       ref={box}
-      className={`stage${pannable ? " is-pannable" : ""}${dragging ? " is-dragging" : ""}`}
+      className={`stage${pannable ? " is-pannable" : ""}${dragging ? " is-dragging" : ""}${isVideo ? " has-video" : ""}${isVideo && !chrome ? " chrome-hidden" : ""}`}
       onWheel={onWheel}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -312,6 +320,12 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
           ref={player}
           box={boxSize}
           src={fileUrl(file.path, version)}
+          path={file.path}
+          enlarge={prefs.enlargeSmall}
+          fullscreen={fullscreen}
+          onToggleFullscreen={onToggleFullscreen}
+          onTrimmed={onTrimmed}
+          onChromeChange={setChrome}
           autoPlay={prefs.videoAutoplay}
           muted={prefs.videoMuted}
           loop={prefs.videoLoop}
@@ -350,7 +364,9 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
             onClick={onPrev}
             tabIndex={-1}
           >
-            <ChevronLeft20Regular />
+            <span className="stage-nav-pill">
+              <ChevronLeft20Regular />
+            </span>
           </button>
           <button
             type="button"
@@ -361,7 +377,9 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
             onClick={onNext}
             tabIndex={-1}
           >
-            <ChevronRight20Regular />
+            <span className="stage-nav-pill">
+              <ChevronRight20Regular />
+            </span>
           </button>
         </>
       )}

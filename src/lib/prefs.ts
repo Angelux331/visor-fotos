@@ -9,7 +9,7 @@ export interface Preferences {
   /** Al pasar de la última: volver a la primera o parar. */
   wrap: boolean;
   showFilmstrip: boolean;
-  /** Ampliar las fotos más pequeñas que la ventana hasta llenarla. */
+  /** Ampliar las fotos y vídeos más pequeños que la ventana hasta llenarla (por defecto, sí). */
   enlargeSmall: boolean;
   /** Orden cuando el visor se abre sin que nadie diga cuál (doble clic en otro programa). */
   sort: SortOrder;
@@ -28,7 +28,7 @@ export const DEFAULT_PREFS: Preferences = {
   wheel: "zoom",
   wrap: true,
   showFilmstrip: true,
-  enlargeSmall: false,
+  enlargeSmall: true,
   sort: { key: "name", direction: "asc" },
   videoAutoplay: true,
   videoMuted: false,
@@ -40,6 +40,12 @@ export const DEFAULT_PREFS: Preferences = {
 };
 
 const KEY = "visor.preferencias";
+/**
+ * Versión de los ajustes guardados. La 2 pasó a ajustar a la ventana también
+ * las fotos pequeñas: quien venía de la 1 tenía «ampliar» desactivado por defecto,
+ * no por elección, así que se activa al migrar.
+ */
+const VERSION = 2;
 
 export const SLIDE_MIN = 1;
 export const SLIDE_MAX = 60;
@@ -48,7 +54,9 @@ export function loadPrefs(): Preferences {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return DEFAULT_PREFS;
-    return sanitize({ ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<Preferences>) });
+    const saved = JSON.parse(raw) as Partial<Preferences> & { version?: number };
+    if ((saved.version ?? 1) < 2) saved.enlargeSmall = true;
+    return sanitize({ ...DEFAULT_PREFS, ...saved });
   } catch {
     return DEFAULT_PREFS;
   }
@@ -56,7 +64,7 @@ export function loadPrefs(): Preferences {
 
 export function savePrefs(prefs: Preferences) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(prefs));
+    localStorage.setItem(KEY, JSON.stringify({ ...prefs, version: VERSION }));
   } catch {
     // Sin almacenamiento solo se pierden los ajustes entre sesiones.
   }
@@ -69,7 +77,7 @@ export function sanitize(p: Preferences): Preferences {
     wheel: p.wheel === "navigate" ? "navigate" : "zoom",
     wrap: p.wrap !== false,
     showFilmstrip: p.showFilmstrip !== false,
-    enlargeSmall: p.enlargeSmall === true,
+    enlargeSmall: p.enlargeSmall !== false,
     sort: {
       key: sortKeys.includes(p.sort?.key) ? p.sort.key : "name",
       direction: p.sort?.direction === "desc" ? "desc" : "asc",

@@ -4,7 +4,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use serde::Serialize;
-use tauri::{AppHandle, Manager, State, WebviewWindow};
+use tauri::{AppHandle, Emitter, Manager, State, WebviewWindow};
 use tauri_plugin_opener::OpenerExt;
 
 use crate::{
@@ -249,4 +249,35 @@ mod tests {
         assert_eq!(l.path.as_deref(), Some(abs.as_str()));
         assert!(Launch::from_args(Vec::<String>::new()).path.is_none());
     }
+}
+
+/// Recorta un vídeo entre `start` y `end` (segundos) y guarda la copia junto al
+/// original. El avance llega con el evento `trim-progress` (0 a 1).
+#[tauri::command]
+pub async fn trim_video(app: AppHandle, path: String, start: f64, end: f64) -> Result<String, AppError> {
+    let input = absolute(&path)?;
+    let state = app.state::<crate::video::TrimState>();
+    let cancel = crate::video::begin(&state).ok_or_else(|| AppError::Io("Ya se está recortando otro vídeo.".into()))?;
+    let handle = app.clone();
+    let result = blocking(move || {
+        let mut last = -1.0;
+        let mut report = |p: f64| {
+            // Solo cuando cambia de verdad: la interfaz no necesita cien avisos por segundo.
+            if (p - last).abs() >= 0.005 || p >= 1.0 {
+                last = p;
+                let _ = handle.emit("trim-progress", p);
+            }
+        };
+        crate::video::trim(&input, start, end, &cancel, &mut report)
+    })
+    .await;
+    app.state::<crate::video::TrimState>().busy.store(false, std::sync::atomic::Ordering::SeqCst);
+    let output = result?;
+    let _ = app.asset_protocol_scope().allow_file(&output);
+    Ok(output.to_string_lossy().into_owned())
+}
+
+#[tauri::command]
+pub fn cancel_trim(state: State<'_, crate::video::TrimState>) {
+    state.cancel.store(true, std::sync::atomic::Ordering::SeqCst);
 }

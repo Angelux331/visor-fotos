@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { clampOffset, fitScale, neighbor, rotatedSize, stepZoom, zoomAround } from "./zoom";
 import { parseSort, sortFiles } from "./sorting";
-import { formatExifDate, formatSize } from "./format";
+import { formatExifDate, formatSize, formatTenths } from "./format";
 import { sanitize, DEFAULT_PREFS } from "./prefs";
 import type { MediaFile } from "./types";
 
@@ -58,9 +58,18 @@ describe("format", () => {
     expect(formatExifDate("2024:06:01 18:07:39")).toContain("2024");
     expect(formatExifDate("raro")).toBe("raro");
   });
+  it("formats cut points with tenths", () => {
+    expect(formatTenths(4.56)).toBe("0:04.5");
+    expect(formatTenths(61.04)).toBe("1:01.0");
+    expect(formatTenths(-1)).toBe("0:00.0");
+  });
 });
 
 describe("prefs", () => {
+  it("fits small photos by default", () => {
+    expect(DEFAULT_PREFS.enlargeSmall).toBe(true);
+    expect(sanitize({ ...DEFAULT_PREFS, enlargeSmall: undefined as never }).enlargeSmall).toBe(true);
+  });
   it("repairs broken values", () => {
     const p = sanitize({ ...DEFAULT_PREFS, slideSeconds: 999, wheel: "x" as never, sort: { key: "bad" as never, direction: "desc" } });
     expect(p.slideSeconds).toBe(60);

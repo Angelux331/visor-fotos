@@ -285,6 +285,20 @@ function Viewer() {
     void toggleFullscreen(true);
   }, [file, toggleFullscreen]);
 
+  // La copia recortada aparece en la carpeta y pasa a verse.
+  const showTrimmed = useCallback(
+    async (path: string) => {
+      try {
+        const folder = await api.listFolder(path);
+        setFiles(folder.files);
+        setCurrent(path);
+      } catch (e) {
+        notify(errorMessage(e), "error");
+      }
+    },
+    [notify],
+  );
+
   const makeDefault = useCallback(async () => {
     try {
       const status = await api.makeDefault();
@@ -559,6 +573,9 @@ function Viewer() {
           onOpenWith={openWith}
           onReveal={reveal}
           onBackgroundClick={() => setStripHidden((h) => !h)}
+          fullscreen={fullscreen}
+          onToggleFullscreen={() => void toggleFullscreen()}
+          onTrimmed={showTrimmed}
           empty={empty}
         />
         {file && prefs.showInfo && !slideshow && <InfoPanel file={file} meta={meta} onClose={() => setPrefs({ showInfo: false })} onReveal={reveal} />}

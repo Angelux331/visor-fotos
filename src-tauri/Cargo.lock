@@ -4227,6 +4227,7 @@ dependencies = [
  "trash",
  "url",
  "windows",
+ "windows-future",
 ]
 
 [[package]]

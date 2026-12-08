@@ -1,4 +1,5 @@
 import { convertFileSrc, invoke, isTauri } from "@tauri-apps/api/core";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type { AppError, DefaultStatus, Folder, Launch, PhotoInfo } from "./types";
 
 /** false cuando la interfaz se abre en un navegador normal (p. ej. `npm run dev`). */
@@ -52,4 +53,10 @@ export const api = {
   openDefaultSettings: () => call<void>("open_default_settings"),
   removeDefault: () => call<DefaultStatus>("remove_default"),
   openInNewWindow: (path: string) => call<void>("open_in_new_window", { path }),
+  /** Guarda una copia con el tramo [start, end] (segundos) y devuelve su ruta. */
+  trimVideo: (path: string, start: number, end: number) => call<string>("trim_video", { path, start, end }),
+  cancelTrim: () => call<void>("cancel_trim"),
+  /** Avance del recorte, de 0 a 1. */
+  onTrimProgress: (handler: (progress: number) => void): Promise<UnlistenFn> =>
+    runtimeAvailable ? listen<number>("trim-progress", (e) => handler(e.payload)) : Promise.resolve(() => {}),
 };

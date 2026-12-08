@@ -42,3 +42,11 @@ export function formatDuration(seconds: number): string {
   const mm = h ? String(m).padStart(2, "0") : String(m);
   return `${h ? `${h}:` : ""}${mm}:${String(r).padStart(2, "0")}`;
 }
+
+/** 4.56 → «0:04.5»: con décimas, para los puntos de corte de un vídeo. */
+export function formatTenths(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00.0";
+  const tenths = Math.floor(seconds * 10);
+  const whole = Math.floor(tenths / 10);
+  return `${formatDuration(whole)}.${tenths % 10}`;
+}

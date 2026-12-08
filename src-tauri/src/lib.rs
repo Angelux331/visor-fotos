@@ -12,6 +12,7 @@ mod system;
 #[cfg(test)]
 mod testutil;
 mod thumbs;
+mod video;
 #[cfg(windows)]
 mod win;
 mod xdg;
@@ -92,6 +93,7 @@ pub fn run() {
                 .build(),
         )
         .manage(launch)
+        .manage(video::TrimState::default())
         .setup(|app| {
             let cache_root = app.path().app_cache_dir()?;
             let thumbs_dir = cache_root.join("miniaturas");
@@ -131,6 +133,8 @@ pub fn run() {
             commands::open_default_settings,
             commands::remove_default,
             commands::open_in_new_window,
+            commands::trim_video,
+            commands::cancel_trim,
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar el visor de fotos");

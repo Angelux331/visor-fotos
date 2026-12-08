@@ -307,8 +307,8 @@ export function SettingsDialog({ prefs, onChange, onClose }: Props) {
           <SwitchRow label="Volver al principio" note="Después de la última foto viene la primera." checked={prefs.wrap} onChange={(wrap) => onChange({ wrap })} />
           <SwitchRow label="Tira de miniaturas" note="Las fotos y los vídeos de la carpeta, abajo." checked={prefs.showFilmstrip} onChange={(showFilmstrip) => onChange({ showFilmstrip })} />
           <SwitchRow
-            label="Ampliar las fotos pequeñas"
-            note="Las que caben de sobra se agrandan hasta llenar la ventana."
+            label="Ajustar las fotos pequeñas a la ventana"
+            note="Las fotos y vídeos más pequeños que la ventana se agrandan hasta llenarla. Desactívalo para verlos a su tamaño real."
             checked={prefs.enlargeSmall}
             onChange={(enlargeSmall) => onChange({ enlargeSmall })}
           />
