@@ -281,12 +281,9 @@
   transform: none;
 }
 
-/* Vídeo con la barra oculta: las flechas también, y la franja deja pasar el
-   clic al vídeo (que vuelve a mostrar la barra). */
-.stage.has-video.chrome-hidden .stage-nav {
-  pointer-events: none;
-}
-
+/* Vídeo con la barra oculta, o HUD oculto con un clic: las flechas no se ven,
+   pero las franjas de los lados siguen pasando de archivo. */
+.stage.hud-hidden .stage-nav:not(:disabled) .stage-nav-pill,
 .stage.has-video.chrome-hidden .stage-nav .stage-nav-pill {
   opacity: 0;
   transform: translateX(var(--nudge, 0));
@@ -1088,11 +1085,15 @@
 
 .app.is-idle .commandbar,
 .app.is-idle .strip-wrap,
-.app.is-idle .stage-nav,
 .app.is-idle .slideshow-bar {
   /* Gana también al «:hover» de las flechas: quieto es quieto. */
   opacity: 0 !important;
   pointer-events: none;
+}
+
+/* Las flechas no se ven, pero sus franjas siguen pasando de archivo. */
+.app.is-idle .stage-nav {
+  opacity: 0 !important;
 }
 
 /* Pantalla completa: tras unos segundos quieto también se oculta el puntero. */
@@ -1311,4 +1312,26 @@
 
 .app.is-fullscreen .filmstrip {
   background: transparent;
+}
+
+/* Retroceder/avanzar con un número sin icono propio: la flecha con el número dentro. */
+.skip-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.skip-icon > svg {
+  grid-area: 1 / 1;
+}
+
+.skip-icon-num {
+  grid-area: 1 / 1;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform: translateY(0.5px);
 }

@@ -15,7 +15,11 @@ export interface Preferences {
   sort: SortOrder;
   videoAutoplay: boolean;
   videoMuted: boolean;
+  /** Repetir el vídeo. Lo cambia también el botón del reproductor, y se recuerda. */
   videoLoop: boolean;
+  /** Segundos que retrocede y avanza el reproductor con sus botones. */
+  skipBack: number;
+  skipForward: number;
   /** Segundos por foto en la presentación. */
   slideSeconds: number;
   slideShuffle: boolean;
@@ -33,6 +37,8 @@ export const DEFAULT_PREFS: Preferences = {
   videoAutoplay: true,
   videoMuted: false,
   videoLoop: false,
+  skipBack: 10,
+  skipForward: 30,
   slideSeconds: 4,
   slideShuffle: false,
   confirmDelete: true,
@@ -49,6 +55,15 @@ const VERSION = 2;
 
 export const SLIDE_MIN = 1;
 export const SLIDE_MAX = 60;
+export const SKIP_MIN = 1;
+export const SKIP_MAX = 120;
+/** Los saltos que ofrece Opciones con − y +. */
+export const SKIP_STEPS = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120] as const;
+
+function seconds(value: unknown, min: number, max: number, fallback: number): number {
+  const n = Number(value);
+  return Math.min(max, Math.max(min, Math.round(Number.isFinite(n) ? n : fallback)));
+}
 
 export function loadPrefs(): Preferences {
   try {
@@ -85,7 +100,9 @@ export function sanitize(p: Preferences): Preferences {
     videoAutoplay: p.videoAutoplay !== false,
     videoMuted: p.videoMuted === true,
     videoLoop: p.videoLoop === true,
-    slideSeconds: Math.min(SLIDE_MAX, Math.max(SLIDE_MIN, Math.round(Number(p.slideSeconds) || DEFAULT_PREFS.slideSeconds))),
+    skipBack: seconds(p.skipBack, SKIP_MIN, SKIP_MAX, DEFAULT_PREFS.skipBack),
+    skipForward: seconds(p.skipForward, SKIP_MIN, SKIP_MAX, DEFAULT_PREFS.skipForward),
+    slideSeconds: seconds(p.slideSeconds, SLIDE_MIN, SLIDE_MAX, DEFAULT_PREFS.slideSeconds),
     slideShuffle: p.slideShuffle === true,
     confirmDelete: p.confirmDelete !== false,
     showInfo: p.showInfo === true,

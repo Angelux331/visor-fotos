@@ -14,7 +14,7 @@ import {
   type ThemeMode,
 } from "../lib/appearance";
 import { api, errorMessage, runtimeAvailable } from "../lib/api";
-import { SLIDE_MAX, SLIDE_MIN, type Preferences } from "../lib/prefs";
+import { SKIP_MAX, SKIP_MIN, SKIP_STEPS, SLIDE_MAX, SLIDE_MIN, type Preferences } from "../lib/prefs";
 import type { SortDirection, SortKey } from "../lib/sorting";
 import type { DefaultStatus } from "../lib/types";
 
@@ -338,7 +338,21 @@ export function SettingsDialog({ prefs, onChange, onClose }: Props) {
           <h3 className="options-section">Vídeo</h3>
           <SwitchRow label="Reproducir al abrir" checked={prefs.videoAutoplay} onChange={(videoAutoplay) => onChange({ videoAutoplay })} />
           <SwitchRow label="Empezar sin sonido" checked={prefs.videoMuted} onChange={(videoMuted) => onChange({ videoMuted })} />
-          <SwitchRow label="Repetir" checked={prefs.videoLoop} onChange={(videoLoop) => onChange({ videoLoop })} />
+          <SwitchRow label="Repetir" note="También cambia con el botón del reproductor; se recuerda para el próximo vídeo." checked={prefs.videoLoop} onChange={(videoLoop) => onChange({ videoLoop })} />
+          <div className="options-row">
+            <div className="options-label">
+              <span>Retroceder</span>
+              <small>Lo que salta hacia atrás el botón del reproductor.</small>
+            </div>
+            <Stepper label="Segundos que retrocede" value={prefs.skipBack} min={SKIP_MIN} max={SKIP_MAX} steps={SKIP_STEPS} unit="s" onChange={(skipBack) => onChange({ skipBack })} />
+          </div>
+          <div className="options-row">
+            <div className="options-label">
+              <span>Avanzar</span>
+              <small>Lo que salta hacia delante el botón del reproductor.</small>
+            </div>
+            <Stepper label="Segundos que avanza" value={prefs.skipForward} min={SKIP_MIN} max={SKIP_MAX} steps={SKIP_STEPS} unit="s" onChange={(skipForward) => onChange({ skipForward })} />
+          </div>
 
           <h3 className="options-section">Presentación</h3>
           <div className="options-row">
@@ -389,6 +403,7 @@ function Stepper({
   min,
   max,
   unit,
+  steps,
   onChange,
 }: {
   label: string;
@@ -396,17 +411,21 @@ function Stepper({
   min: number;
   max: number;
   unit: string;
+  /** Valores por los que se pasa (si no, de uno en uno). */
+  steps?: readonly number[];
   onChange: (v: number) => void;
 }) {
+  const less = steps ? ([...steps].reverse().find((s) => s < value) ?? min) : Math.max(min, value - 1);
+  const more = steps ? (steps.find((s) => s > value) ?? max) : Math.min(max, value + 1);
   return (
     <div className="stepper" role="group" aria-label={label}>
-      <button type="button" className="stepper-button" aria-label="Menos" disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))}>
+      <button type="button" className="stepper-button" aria-label="Menos" disabled={value <= min} onClick={() => onChange(less)}>
         <Subtract16Regular />
       </button>
       <span className="stepper-value num" aria-live="polite">
         {value} {unit}
       </span>
-      <button type="button" className="stepper-button" aria-label="Más" disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))}>
+      <button type="button" className="stepper-button" aria-label="Más" disabled={value >= max} onClick={() => onChange(more)}>
         <Add16Regular />
       </button>
     </div>

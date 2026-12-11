@@ -5,7 +5,12 @@ import {
   FullScreenMinimize20Regular,
   Pause24Filled,
   Play24Filled,
+  ArrowClockwise20Regular,
+  ArrowCounterclockwise20Regular,
   SkipBack1020Regular,
+  SkipBack1520Regular,
+  SkipForward1020Regular,
+  SkipForward1520Regular,
   SkipForward3020Regular,
   Speaker220Regular,
   SpeakerMute20Regular,
@@ -29,7 +34,12 @@ interface Props {
   path: string;
   autoPlay: boolean;
   muted: boolean;
+  /** Repetir: lo guardan las preferencias, así que sigue igual en el próximo vídeo. */
   loop: boolean;
+  onLoopChange: (loop: boolean) => void;
+  /** Segundos de los botones de retroceder y avanzar (Opciones). */
+  skipBack: number;
+  skipForward: number;
   /** Agrandar los vídeos más pequeños que el hueco. */
   enlarge: boolean;
   fullscreen: boolean;
@@ -41,6 +51,10 @@ interface Props {
   onTrimmed: (path: string) => void;
   /** La barra se muestra u oculta: las flechas de anterior y siguiente la siguen. */
   onChromeChange?: (visible: boolean) => void;
+  /** HUD oculto (lo guarda la ventana, así que sigue así al cambiar de archivo). */
+  hudHidden: boolean;
+  /** Clic fuera del centro: muestra u oculta todo el HUD. */
+  onToggleHud: () => void;
 }
 
 const HIDE_AFTER_MS = 2200;
@@ -60,7 +74,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * y pantalla completa. Un clic en el vídeo lo pausa o lo reanuda.
  */
 export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(props, ref) {
-  const { box, src, path, autoPlay, muted: startMuted, loop, enlarge, fullscreen, onToggleFullscreen, onMeta, onEnded, onError, onTrimmed, onChromeChange } =
+  const { box, src, path, autoPlay, muted: startMuted, loop, enlarge, fullscreen, onToggleFullscreen, onLoopChange, skipBack, skipForward, onMeta, onEnded, onError, onTrimmed, onChromeChange, hudHidden, onToggleHud } =
     props;
   const menu = useMenu();
   const notify = useNotify();
@@ -73,9 +87,7 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
   const [muted, setMuted] = useState(startMuted);
   const [volume, setVolume] = useState(1);
   const [speed, setSpeed] = useState(1);
-  const [looping, setLooping] = useState(loop);
-  /** Ocultada con un clic fuera del centro: se queda así hasta el siguiente clic. */
-  const [pinnedHidden, setPinnedHidden] = useState(false);
+  const looping = loop;
   const [awake, setAwake] = useState(true);
   const [flash, setFlash] = useState<{ id: number; playing: boolean } | null>(null);
   /** Modo recortar: el tramo elegido, en segundos. */
@@ -211,7 +223,7 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
   const videoStyle = scale
     ? { width: Math.round(natural.w * scale), height: Math.round(natural.h * scale) }
     : { maxWidth: box.w, maxHeight: box.h };
-  const controlsVisible = trim !== null || (!pinnedHidden && (!playing || awake));
+  const controlsVisible = trim !== null || (!hudHidden && (!playing || awake));
 
   useEffect(() => onChromeChange?.(controlsVisible), [controlsVisible, onChromeChange]);
 
@@ -223,7 +235,7 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
   const centerH = Math.min(shownH, clamp(shownH * 0.42, 96, 380));
 
   const onPlayerClick = (e: React.MouseEvent) => {
-    // El clic de un vídeo no pliega la tira de miniaturas (eso es para las fotos).
+    // El vídeo decide aquí qué hace su clic; el escenario no lo vuelve a contar.
     e.stopPropagation();
     const target = e.target as HTMLElement;
     if (target.closest(".player-controls")) return;
@@ -232,11 +244,11 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
       return;
     }
     if (trim) return;
-    if (controlsVisible) setPinnedHidden(true);
-    else {
-      setPinnedHidden(false);
+    if (hudHidden) {
+      onToggleHud();
       wake();
-    }
+    } else if (controlsVisible) onToggleHud();
+    else wake();
   };
 
   return (
@@ -292,14 +304,14 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
       />
 
       <span className="player-center" style={{ width: centerW, height: centerH }} title={playing ? "Pausa" : "Reproducir"}>
-        {!playing && !trim && (
+        {!playing && !trim && !hudHidden && (
           <span className="player-center-hint" aria-hidden>
             <Play24Filled />
           </span>
         )}
       </span>
 
-      {flash && (
+      {flash && !hudHidden && (
         <span key={flash.id} className="player-flash" aria-hidden onAnimationEnd={() => setFlash(null)}>
           {flash.playing ? <Play24Filled /> : <Pause24Filled />}
         </span>
@@ -363,8 +375,8 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
 
           <div className="ctrl-center">
             {!trim && (
-              <button type="button" className="fl-button" aria-label="Retroceder 10 segundos" title="Retroceder 10 segundos" onClick={() => seek(time - 10)}>
-                <SkipBack1020Regular />
+              <button type="button" className="fl-button" aria-label={`Retroceder ${skipBack} segundos`} title={`Retroceder ${skipBack} segundos`} onClick={() => seek(time - skipBack)}>
+                <SkipIcon back seconds={skipBack} />
               </button>
             )}
             <button
@@ -378,8 +390,8 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
               {playing ? <Pause24Filled /> : <Play24Filled />}
             </button>
             {!trim && (
-              <button type="button" className="fl-button" aria-label="Avanzar 30 segundos" title="Avanzar 30 segundos" onClick={() => seek(time + 30)}>
-                <SkipForward3020Regular />
+              <button type="button" className="fl-button" aria-label={`Avanzar ${skipForward} segundos`} title={`Avanzar ${skipForward} segundos`} onClick={() => seek(time + skipForward)}>
+                <SkipIcon seconds={skipForward} />
               </button>
             )}
           </div>
@@ -414,7 +426,7 @@ export const VideoPlayer = forwardRef<VideoHandle, Props>(function VideoPlayer(p
                   aria-label="Repetir"
                   aria-pressed={looping}
                   title={looping ? "Repetir: activado" : "Repetir: desactivado"}
-                  onClick={() => setLooping((l) => !l)}
+                  onClick={() => onLoopChange(!looping)}
                 >
                   <ArrowRepeatAll20Regular />
                 </button>
@@ -597,5 +609,20 @@ function TrimBar({
         {formatTenths(end)}
       </span>
     </div>
+  );
+}
+
+/** El icono de Fluent con su número si existe (10, 15, 30); si no, la flecha con el número dentro. */
+function SkipIcon({ back = false, seconds }: { back?: boolean; seconds: number }) {
+  if (back && seconds === 10) return <SkipBack1020Regular />;
+  if (back && seconds === 15) return <SkipBack1520Regular />;
+  if (!back && seconds === 10) return <SkipForward1020Regular />;
+  if (!back && seconds === 15) return <SkipForward1520Regular />;
+  if (!back && seconds === 30) return <SkipForward3020Regular />;
+  return (
+    <span className="skip-icon" aria-hidden>
+      {back ? <ArrowCounterclockwise20Regular /> : <ArrowClockwise20Regular />}
+      <span className="skip-icon-num num">{seconds}</span>
+    </span>
   );
 }

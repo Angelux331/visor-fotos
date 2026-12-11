@@ -77,3 +77,15 @@ describe("prefs", () => {
     expect(p.sort).toEqual({ key: "name", direction: "desc" });
   });
 });
+
+describe("ajustes de vídeo", () => {
+  it("guarda los segundos de retroceder y avanzar dentro de sus límites", async () => {
+    const { sanitize, DEFAULT_PREFS } = await import("./prefs");
+    expect(DEFAULT_PREFS.skipBack).toBe(10);
+    expect(DEFAULT_PREFS.skipForward).toBe(30);
+    const p = sanitize({ ...DEFAULT_PREFS, skipBack: 0, skipForward: 999 });
+    expect(p.skipBack).toBe(1);
+    expect(p.skipForward).toBe(120);
+    expect(sanitize({ ...DEFAULT_PREFS, videoLoop: true }).videoLoop).toBe(true);
+  });
+});

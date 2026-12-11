@@ -6,6 +6,7 @@ Visor de fotos y vídeos para **Windows y Linux**, hecho con Tauri 2 (Rust) y Re
 
 - Abre una foto o un vídeo y recorre **todas las fotos y vídeos de su carpeta** con las flechas, los botones laterales, la rueda (si se elige en Opciones), los botones atrás/adelante del ratón o la tira de miniaturas.
 - Cuando se abre desde el explorador, usa **el mismo orden que la vista** del explorador (nombre, fecha, tamaño o tipo, ascendente o descendente).
+- **Un clic oculta el HUD** (en la foto, o fuera del centro del vídeo): sin tira, sin flechas y sin barra de vídeo, y sigue oculto al pasar de un archivo a otro. Aun así, el centro del vídeo pausa y las franjas de los lados cambian de archivo. Otro clic lo vuelve a mostrar.
 - **Zoom** con la rueda o Ctrl + rueda (alrededor del cursor), con los botones y el menú de niveles, `+`/`-`, `Ctrl+0` (ajustar) y `Ctrl+1` (tamaño real). Doble clic alterna entre ajustar y tamaño real. Con zoom, la foto se arrastra.
 - **Girar** (`Ctrl+R`, `Ctrl+Mayús+R`): guarda la foto girada (JPG, PNG, WebP y BMP, conservando EXIF y perfil de color). Los demás formatos se giran solo en pantalla.
 - **Eliminar** (`Supr`): a la papelera, con confirmación (se puede quitar).
@@ -17,7 +18,7 @@ Visor de fotos y vídeos para **Windows y Linux**, hecho con Tauri 2 (Rust) y Re
 
 ## Opciones
 
-Apariencia (modo y color, igual que el explorador), fondo de la foto (del tema o negro), rueda del ratón (zoom o cambiar de foto), volver al principio, tira de miniaturas, ampliar fotos pequeñas, confirmar al eliminar, orden por defecto, vídeo (reproducir al abrir, sin sonido, repetir) y presentación (segundos por foto, aleatorio).
+Apariencia (modo y color, igual que el explorador), fondo de la foto (del tema o negro), rueda del ratón (zoom o cambiar de foto), volver al principio, tira de miniaturas, ampliar fotos pequeñas, confirmar al eliminar, orden por defecto, vídeo (reproducir al abrir, sin sonido, repetir —el botón del reproductor cambia este mismo ajuste y se recuerda para el próximo vídeo—, y los segundos que retroceden y avanzan sus botones) y presentación (segundos por foto, aleatorio).
 
 ## Aplicación predeterminada
 

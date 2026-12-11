@@ -38,11 +38,17 @@ interface Props {
   onOpenWith: () => void;
   onReveal: () => void;
   /** Clic en la foto o en el fondo (no en el vídeo): muestra u oculta la tira. */
-  onBackgroundClick: () => void;
+  /** HUD oculto: no se ve ninguna parte, pero las franjas de los lados siguen
+   *  cambiando de archivo y el centro del vídeo sigue pausando. */
+  hudHidden: boolean;
+  /** Un clic en la foto, en el fondo o fuera del centro del vídeo. */
+  onToggleHud: () => void;
   fullscreen: boolean;
   onToggleFullscreen: () => void;
   /** Se guardó una copia recortada de un vídeo. */
   onTrimmed: (path: string) => void;
+  /** El botón de repetir del reproductor cambia la preferencia (y se recuerda). */
+  onLoopChange: (loop: boolean) => void;
   empty: ReactNode;
 }
 
@@ -61,7 +67,7 @@ const INTERACTIVE = "button, input, a, .player-video, .player-controls, .stage-m
 
 /** La foto o el vídeo, con zoom, arrastre y los botones de anterior y siguiente. */
 export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
-  const { file, version, prefs, canPrev, canNext, onPrev, onNext, onScale, onMeta, onVideoEnded, onOpenWith, onReveal, onBackgroundClick, fullscreen, onToggleFullscreen, onTrimmed, empty } = props;
+  const { file, version, prefs, canPrev, canNext, onPrev, onNext, onScale, onMeta, onVideoEnded, onOpenWith, onReveal, hudHidden, onToggleHud, fullscreen, onToggleFullscreen, onTrimmed, onLoopChange, empty } = props;
   const box = useRef<HTMLDivElement>(null);
   const player = useRef<VideoHandle>(null);
   /** Dónde empezó el clic: si el puntero se movió (arrastre), no cuenta como clic. */
@@ -149,7 +155,6 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file?.path, file?.kind, file?.display, version]);
 
-  useEffect(() => setChrome(true), [file?.path]);
 
   // Vídeo: arranca en el modo de ajuste y avisa de su tamaño y duración.
   useEffect(() => {
@@ -264,7 +269,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
     window.clearTimeout(clickTimer.current);
     // El segundo clic de un doble clic lo atiende onDoubleClick (zoom).
     if (e.detail > 1) return;
-    clickTimer.current = window.setTimeout(onBackgroundClick, 230);
+    clickTimer.current = window.setTimeout(onToggleHud, 230);
   };
 
   useEffect(() => () => window.clearTimeout(clickTimer.current), []);
@@ -289,7 +294,7 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
   return (
     <div
       ref={box}
-      className={`stage${pannable ? " is-pannable" : ""}${dragging ? " is-dragging" : ""}${isVideo ? " has-video" : ""}${isVideo && !chrome ? " chrome-hidden" : ""}`}
+      className={`stage${pannable ? " is-pannable" : ""}${dragging ? " is-dragging" : ""}${isVideo ? " has-video" : ""}${isVideo && !chrome ? " chrome-hidden" : ""}${hudHidden ? " hud-hidden" : ""}`}
       onWheel={onWheel}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -326,9 +331,14 @@ export const Stage = forwardRef<StageHandle, Props>(function Stage(props, ref) {
           onToggleFullscreen={onToggleFullscreen}
           onTrimmed={onTrimmed}
           onChromeChange={setChrome}
+          hudHidden={hudHidden}
+          onToggleHud={onToggleHud}
           autoPlay={prefs.videoAutoplay}
           muted={prefs.videoMuted}
           loop={prefs.videoLoop}
+          onLoopChange={onLoopChange}
+          skipBack={prefs.skipBack}
+          skipForward={prefs.skipForward}
           onMeta={(m) => onMeta(m)}
           onEnded={onVideoEnded}
           onError={() => setLoad({ state: "error", message: "Este vídeo no se puede reproducir aquí: su formato o códec no lo admite el visor." })}

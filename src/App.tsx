@@ -79,7 +79,9 @@ function Viewer() {
   const [loading, setLoading] = useState(runtimeAvailable);
   const [defaults, setDefaults] = useState<DefaultStatus | null>(null);
   /** Un clic en la foto oculta la tira (otro clic la vuelve a mostrar), como en Fotos. */
-  const [stripHidden, setStripHidden] = useState(false);
+  /** HUD oculto con un clic (en la foto o fuera del centro del vídeo): sin tira,
+   *  sin flechas y sin barra de vídeo. Se mantiene al pasar de un archivo a otro. */
+  const [hudHidden, setHudHidden] = useState(false);
 
   const setPrefs = useCallback((patch: Partial<Preferences>) => {
     setPrefsState((p) => {
@@ -442,7 +444,7 @@ function Viewer() {
         { kind: "item", label: "Imprimir…", icon: <Print20Regular />, shortcut: "Ctrl+P", disabled: file?.kind !== "image", onSelect: () => window.print() },
         { kind: "separator" },
         { kind: "item", label: "Tira de miniaturas", checked: prefs.showFilmstrip, onSelect: () => {
-            setStripHidden(false);
+            setHudHidden(false);
             setPrefs({ showFilmstrip: !prefs.showFilmstrip });
           } },
         { kind: "item", label: "Opciones", icon: <Settings20Regular />, onSelect: () => setSettingsOpen(true) },
@@ -572,17 +574,19 @@ function Viewer() {
           onVideoEnded={onVideoEnded}
           onOpenWith={openWith}
           onReveal={reveal}
-          onBackgroundClick={() => setStripHidden((h) => !h)}
+          hudHidden={hudHidden}
+          onToggleHud={() => setHudHidden((h) => !h)}
           fullscreen={fullscreen}
           onToggleFullscreen={() => void toggleFullscreen()}
           onTrimmed={showTrimmed}
+          onLoopChange={(videoLoop) => setPrefs({ videoLoop })}
           empty={empty}
         />
         {file && prefs.showInfo && !slideshow && <InfoPanel file={file} meta={meta} onClose={() => setPrefs({ showInfo: false })} onReveal={reveal} />}
       </main>
 
       {prefs.showFilmstrip && !slideshow && sorted.length > 1 && (
-        <div className={`strip-wrap${stripHidden ? " is-hidden" : ""}`} aria-hidden={stripHidden}>
+        <div className={`strip-wrap${hudHidden ? " is-hidden" : ""}`} aria-hidden={hudHidden}>
           <div className="strip-inner">
             <Filmstrip files={sorted} index={index} onSelect={goTo} />
           </div>
